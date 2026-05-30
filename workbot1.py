@@ -366,25 +366,63 @@ def api_bill():
 def get_help_text(lang):
     if lang == 'myanmar':
         return """
-🤖 *အကူအညီ (Help)*
-`+1000` / `-1000` - ငွေသွင်း/နှုတ်
-`မှတ်ချက်+2000` - မှတ်ချက်ဖြင့်သွင်း
-`ထုတ်50` / `မှတ်ချက်ထုတ်50` - ထုတ်ငွေ
-`+0` - ယနေ့စာရင်းချုပ်
-`အတန်းစက္ကူ` - ဖွင့် / `အတန်းဆင်း` - ပိတ်
-`ငွေလဲနှုန်း 7.2` - လဲနှုန်းသတ်မှတ်
-`အော်ပရေတာခန့်ရန် @username` - ခန့်အပ်ရန်
+🤖 *စာရင်းကိုင်ဘော့ အကူအညီ* (Help)
+
+📌 *စာရင်းသွင်းရန် ပုံစံများ：*
+`+1000` - Ngwe Win 1000 Kyat
+`-1000` - Ngwe Win -1000 Kyat
+`MatChet+2000` - MatChet Gyi Ngwe Thwin Ranyan
+`MatChet-2000` - MatChet Gyi Ngwe Hnut Ranyan
+`Thut50` - 50 USDT Thut Ranyan
+`MatChetThut50` - MatChet Gyi 50 USDT Thut Ranyan
+`+0` - YaNay SaYinChoke KyiRanyan
+
+📌 *စီမံခန့်ခွဲရေး ကွတ်ကီးများ：*
+`အတန်းစ` - SaYinKoing Sinit PhwintChin (上课)
+`အတန်းဆင်း` - SaYinPate Pyee ShinLinChin (下课)
+`ငွေလဲနှုန်း 7.2` - NgweLeHnoat ThatMatRanyan
+`အော်ပရေတာခန့်ရန်` - SaYinKoing KhantRanyan (设置操作人 @用户名)
+`အော်ပရေတာစာရင်း` - Operator SaYin KyiRanyan
+`ဘာသာစကား` - BarTharSakar PyaungRanyan (中文/မြန်မာ)
+`အချိန်သတ်မှတ်` - AChainZone PyaungRanyan
+`ယူပြရန်` - USDT PyaRanyan
+`ယူဝှက်ရန်` - USDT WetRanyan
+
+📌 *ဖျက်သိမ်းခြင်း ကွတ်ကီးများ：*
+`ယနေ့ဖျက်` - YaNay MatTan ArLong PhyetRanyan
+`နောက်ဆုံးဖျက်` - NauatSone SaYin 1 Saung PhyetRanyan
+`စာရင်းအားလုံးဖျက်` - MatTan ArLong PhyetRanyan
+`မှတ်တမ်းဖျက်+အမည်` - LuTaOoChingSe Ei SaYinPhyetRanyan
 """
     else:
         return """
-🤖 *使用指南*
-`+1000` / `-1000` - 入款 / 扣减款
+🤖 *记账机器人使用指南*
+
+📌 *记账格式：*
+`+1000` - 入款1000元
+`-1000` - 入款-1000元 (扣减款)
 `备注+2000` - 带备注入款
-`下发50` / `备注下发50` - 下发数量
+`备注-2000` - 带备注减款
+`下发50` - 下发50 USDT
+`备注下发50` - 带备注下发50 USDT
 `+0` - 查看今日汇总
-`上课` - 开启记账 / `下课` - 结算关闭
-`设置汇率 7.2` - 更改汇率
-`设置操作人 @用户名` - 授权管理
+
+📌 *管理命令：*
+`上课` - 开启记账模式（开始全新记账）
+`下课` - 关闭记账模式（锁定并结束本轮，但不清除历史数据）
+`设置汇率 7.2` - 设置汇率
+`设置操作人 @用户名` - 直接设置特定用户为操作人
+`查看操作员列表` - 查看操作人列表
+`改语言` - 切换语言（中文/缅甸语）
+`设置时间` - 设置时区
+`显示U` - 显示USDT单位
+`隐藏U` - 隐藏USDT单位
+
+📌 *删除命令：*
+`删今天` - 删除今日所有账单
+`删最后` - 删除最后一笔账单
+`全部清单` - 清空历史所有账单
+`清单+备注` - 删除某人的账单 (例如: `清单+张三`)
 """
 
 def get_bill_content(income, expense, total_rmb, total_usdt, expense_usdt, rate, today_date, lang):
@@ -446,7 +484,7 @@ async def handle_text_message(update: Update, context: ContextTypes.DEFAULT_TYPE
     uid = update.effective_user.id
     username = update.effective_user.first_name
     
-    if text in ['上课', 'အတန်းစက္ကူ']:
+    if text in ['上课', 'အတန်းစ']:
         if not can_use(gid, uid): return
         update_setting(gid, 'is_active', 1)
         msg = "🟢 记账模式已开启！请发送数据记账。"
