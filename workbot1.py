@@ -381,7 +381,7 @@ def get_help_text(lang):
 `အတန်းစ` - SaYinKoing Sinit PhwintChin (上课)
 `အတန်းဆင်း` - SaYinPate Pyee ShinLinChin (下课)
 `ငွေလဲနှုန်း 7.2` - NgweLeHnoat ThatMatRanyan
-`အော်ပရေတာခန့်ရန်` - SaYinKoing KhantRanyan (设置操作人 @用户名)
+`အော်ပရေတာခန့်ရန်` - SaYinKoing KhantRanyan 
 `အော်ပရေတာစာရင်း` - Operator SaYin KyiRanyan
 `ဘာသာစကား` - BarTharSakar PyaungRanyan (中文/မြန်မာ)
 `အချိန်သတ်မှတ်` - AChainZone PyaungRanyan
@@ -411,7 +411,7 @@ def get_help_text(lang):
 `上课` - 开启记账模式（开始全新记账）
 `下课` - 关闭记账模式（锁定并结束本轮，但不清除历史数据）
 `设置汇率 7.2` - 设置汇率
-`设置操作人 @用户名` - 直接设置特定用户为操作人
+`设置操作人` - 设置操作人（回复某人消息后发送）
 `查看操作员列表` - 查看操作人列表
 `改语言` - 切换语言（中文/缅甸语）
 `设置时间` - 设置时区
